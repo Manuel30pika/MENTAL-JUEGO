@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío Mental 🧠 - ¡Pon a prueba tu mente!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .welcome-screen {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(20px);
+            animation: fadeInUp 1.2s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-screen::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .welcome-screen h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-screen .tagline {
+            font-size: 1.6rem;
+            color: #ff6b35;
+            font-weight: bold;
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-screen .warning {
+            background: linear-gradient(135deg, #ff9a56, #ff6b35);
+            color: white;
+            padding: 20px 35px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 25px 0;
+            animation: glow 2s ease-in-out infinite alternate;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.4);
+            position: relative;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(76, 175, 80, 0.6);
+        }
+
+        .game-area {
+            display: none;
+        }
+
+        .level-intro {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .level-intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: slideIn 2s ease-out;
+        }
+
+        .level-intro h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #4c63d2, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .level-intro .description {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .level-timer {
+            background: linear-gradient(135deg, #ff6b35, #ff9a56);
+            color: white;
+            padding: 18px 30px;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 25px 0;
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+            position: relative;
+            z-index: 2;
+            animation: timerPulse 2s infinite;
+        }
+
+        .game-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-box {
+            background: linear-gradient(135deg, #f8f9ff, #e8f2ff);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 8px solid #4c63d2;
+            margin: 25px 0;
+            box-shadow: inset 0 5px 15px rgba(76, 99, 210, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(76, 99, 210, 0.05), transparent);
+            animation: floatRight 4s ease-in-out infinite;
+        }
+
+        .challenge-visual {
+            text-align: center;
+            font-size: 2.2rem;
+            margin: 25px 0;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        .challenge-text {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            font-weight: bold;
+            text-align: center;
+            color: #333;
+            position: relative;
+            z-index: 2;
+        }
+
+        .input-group {
+            margin: 25px 0;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .input-group input {
+            width: 250px;
+            padding: 18px 25px;
+            border: 3px solid #ddd;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            text-align: center;
+            transition: all 0.4s;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #4c63d2;
+            box-shadow: 0 0 25px rgba(76, 99, 210, 0.4);
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .attempts {
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            z-index: 2;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .hint {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            color: #856404;
+            padding: 20px 25px;
+            border-radius: 18px;
+            margin: 20px 0;
+            border-left: 6px solid #ffc107;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4c63d2, #764ba2);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-weight: bold;
+            display: block;
+            margin: 25px auto;
+            box-shadow: 0 12px 25px rgba(76, 99, 210, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(76, 99, 210, 0.5);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #4caf50, #2196f3, #ff9800, #e91e63);
+            height: 100%;
+            border-radius: 15px;
+            transition: width 1.5s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            animation: progressGlow 2s ease-in-out infinite alternate;
+        }
+
+        .success-section {
+            text-align: center;
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            padding: 45px;
+            border-radius: 25px;
+            display: none;
+            box-shadow: 0 20px 45px rgba(76, 175, 80, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: celebrate 2s infinite;
+        }
+
+        .success-section h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        .prize-info {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            backdrop-filter: blur(15px);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .legal-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 35px;
+            font-size: 0.95rem;
+            color: #666;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .emoji-large {
+            font-size: 3.5rem;
+            margin: 15px;
+            animation: rotate 4s linear infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 25px rgba(255, 107, 53, 0.5); }
+            to { box-shadow: 0 0 40px rgba(255, 107, 53, 0.8); }
+        }
+
+        @keyframes slideIn {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes floatRight {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(10px) translateY(-5px); }
+            50% { transform: translateX(0) translateY(-10px); }
+            75% { transform: translateX(-10px) translateY(-5px); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% { transform: translate3d(0,0,0); }
+            40%, 43% { transform: translate3d(0,-8px,0); }
+            70% { transform: translate3d(0,-4px,0); }
+        }
+
+        @keyframes progressGlow {
+            from { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); }
+            to { box-shadow: 0 2px 20px rgba(76, 99, 210, 0.4); }
+        }
+
+        @keyframes celebrate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .welcome-screen h1 { font-size: 2.5rem; }
+            .welcome-screen .tagline { font-size: 1.3rem; }
+            .input-group input { width: 220px; }
+            .level-intro h2 { font-size: 2rem; }
+            .challenge-visual { font-size: 1.8rem; }
+        }
+
+        /* Special level styles */
+        .level-1 .challenge-visual {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        }
+
+        .level-2 .challenge-visual {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+        }
+
+        .level-3 .challenge-visual {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+        }
+
+        .level-4 .challenge-visual {
+            background: linear-gradient(135deg, #fff3e0, #ffcc02);
+        }
+
+        .level-5 .challenge-visual {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <h1>🧠 DESAFÍO MENTAL SUPREMO</h1>
+            <div class="tagline">¡DIVIÉRTETE Y PON A PRUEBA TU MENTE!</div>
+            <div class="warning">⚠️ ¡ENTRA YA QUE SE AGOTA EL TIEMPO! ⚠️</div>
+            <p style="font-size: 1.3rem; margin: 25px 0; color: #555; position: relative; z-index: 2;">
+                <strong>5 desafíos únicos te esperan.</strong> Cada uno más intrigante que el anterior.<br>
+                <span style="color: #4c63d2; font-size: 1.2rem; font-weight: bold;">💰 Solo S/1 por nivel = S/5 total para participar en el sorteo</span><br>
+                <strong>¿Tienes lo necesario para conquistar tu mente?</strong>
+            </p>
+            <button class="start-btn" onclick="startGame()">🚀 COMENZAR DESAFÍO</button>
+        </div>
+
+        <!-- Game Area -->
+        <div class="game-area" id="gameArea">
+            <!-- Progress Container -->
+            <div class="progress-container">
+                <h3 style="font-size: 1.5rem; margin-bottom: 15px;">🎯 Progreso del Desafío Mental</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div id="progressText" style="font-size: 1.1rem; font-weight: bold;">Nivel 1 de 5 - ¡Comencemos!</div>
+            </div>
+
+            <!-- Level 1 -->
+            <div class="game-section level-1" id="level1">
+                <div class="level-intro">
+                    <h2>🔢 NIVEL 1 - SECUENCIAS SIMPLES</h2>
+                    <div class="description">
+                        ¡Bienvenido al primer desafío! Es sencillo pero esencial. 
+                        Encuentra el patrón en esta secuencia numérica básica.
+                    </div>
+                    <div class="level-timer">⏱️ Tiempo para este nivel: <span id="timer1">5:00</span></div>
+                </div>
+                
+                <div class="challenge-box">
+                    <div class="challenge-visual">
+                        🔢 2, 4, 6, 8, <strong style="color: #ff6b35;">?</strong>
+                    </div>
+                    <div class="challenge-text">
+                        ¿Cuál es el siguiente número en esta secuencia?
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="answer1" placeholder="Tu respuesta">
+                    </div>
+                    <div class="attempts">💥 Intentos restantes: <span id="attempts1">3</span></div>
+                    <button class="btn" onclick="checkAnswer(1)">✨ VERIFICAR RESPUESTA</button>
+                    <div class="hint">
+                        💡 <strong>Pista:</strong> Los números van aumentando de manera constante y regular
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="game-section level-2 hidden" id="level2">
+                <div class="level-intro">
+                    <h2>🎯 NIVEL 2 - PREGUNTA CLÁSICA</h2>
+                    <div class="description">
+                        Una pregunta milenaria que ha intrigado a la humanidad. 
+                        Piensa desde una perspectiva científica y evolutiva.
+                    </div>
+                    <div class="level-timer">⏱️ Tiempo para este nivel: <span id="timer2">4:00</span></div>
+                </div>
+                
+                <div class="challenge-box">
+                    <div class="challenge-visual">
+                        <div class="emoji-large">🥚🐔</div>
+                        <div style="font-size: 1.6rem; margin: 20px 0; color: #333;">
+                            <strong>LA PREGUNTA ETERNA:</strong><br><br>
+                            "¿Qué fue primero,<br>
+                            el huevo o la gallina?"<br><br>
+                            Escribe: <strong>huevo</strong> o <strong>gallina</strong>
+                        </div>
+                    </div>
+                    <div class="challenge-text">
+                        Tu respuesta científica:
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="answer2" placeholder="huevo o gallina" style="width: 270px;">
+                    </div>
+                    <div class="attempts">💥 Intentos restantes: <span id="attempts2">3</span></div>
+                    <button class="btn" onclick="checkAnswer(2)">✨ VERIFICAR RESPUESTA</button>
+                    <div class="hint">
+                        💡 <strong>Pista:</strong> Piensa en la evolución. Los huevos existieron millones de años antes
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 3 -->
+            <div class="game-section level-3 hidden" id="level3">
+                <div class="level-intro">
+                    <h2>🧩 NIVEL 3 - SUMA VISUAL</h2>
+                    <div class="description">
+                        Un ejercicio mental directo con símbolos de colores. 
+                        Solo necesitas sumar correctamente los valores dados.
+                    </div>
+                    <div class="level-timer">⏱️ Tiempo para este nivel: <span id="timer3">3:00</span></div>
+                </div>
+                
+                <div class="challenge-box">
+                    <div class="challenge-visual">
+                        <div style="font-size: 2rem; line-height: 2;">
+                            🔵 = 5<br>
+                            🔴 = 3<br>
+                            🟡 = 2<br><br>
+                            <strong style="color: #4c63d2;">🔵 + 🔴 + 🟡 = ?</strong>
+                        </div>
+                    </div>
+                    <div class="challenge-text">
+                        ¿Cuánto es la suma total de todos los símbolos?
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="answer3" placeholder="Resultado">
+                    </div>
+                    <div class="attempts">💥 Intentos restantes: <span id="attempts3">3</span></div>
+                    <button class="btn" onclick="checkAnswer(3)">✨ VERIFICAR RESPUESTA</button>
+                    <div class="hint">
+                        💡 <strong>Pista:</strong> Simplemente suma los valores: 5 + 3 + 2 = ?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 4 -->
+            <div class="game-section level-4 hidden" id="level4">
+                <div class="level-intro">
+                    <h2>🧠 NIVEL 4 - PROBLEMA LÓGICO</h2>
+                    <div class="description">
+                        ¡Ahora viene lo interesante! Un acertijo matemático clásico que requiere 
+                        análisis lógico. Lee con atención y plantea las ecuaciones mentalmente.
+                    </div>
+                    <div class="level-timer">⏱️ Tiempo para este nivel: <span id="timer4">6:00</span></div>
+                </div>
+                
+                <div class="challenge-box">
+                    <div class="challenge-visual">
+                        <div style="font-size: 1.5rem; line-height: 1.8;">
+                            👨‍👧‍👦 <strong>EL ACERTIJO DEL PADRE Y LOS HIJOS</strong><br><br>
+                            Un padre tiene varios hijos.<br>
+                            <strong style="color: #4c63d2;">Cada hijo</strong> tiene la misma cantidad de <strong>hermanos</strong> que de <strong>hermanas</strong>.<br>
+                            <strong style="color: #ff6b35;">Cada hija</strong> tiene el <strong>doble</strong> de hermanos que de hermanas.<br><br>
+                            <strong>¿Cuántos hijos varones tiene el padre?</strong>
+                        </div>
+                    </div>
+                    <div class="challenge-text">
+                        Escribe el número de hijos varones:
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="answer4" placeholder="Número de hijos varones">
+                    </div>
+                    <div class="attempts">💥 Intentos restantes: <span id="attempts4">3</span></div>
+                    <button class="btn" onclick="checkAnswer(4)">✨ VERIFICAR RESPUESTA</button>
+                    <div class="hint">
+                        💡 <strong>Pista:</strong> Si hay H hijos y M hijas: cada hijo ve (H-1) hermanos y M hermanas. ¡Plantea la ecuación!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 5 -->
+            <div class="game-section level-5 hidden" id="level5">
+                <div class="level-intro">
+                    <h2>🎯 NIVEL 5 - DESAFÍO SUPREMO</h2>
+                    <div class="description">
+                        ¡El nivel final! Un problema de lógica con múltiples pistas. 
+                        Solo los verdaderos genios mentales llegan hasta aquí. ¡Concentración máxima!
+                    </div>
+                    <div class="level-timer">⏱️ Tiempo para este nivel: <span id="timer5">7:00</span></div>
+                </div>
+                
+                <div class="challenge-box">
+                    <div class="challenge-visual">
+                        <div class="emoji-large">🏘️</div>
+                        <div style="font-size: 1.4rem; line-height: 1.8; color: #333;">
+                            <strong>PROBLEMA LÓGICO DE LAS CASAS:</strong><br><br>
+                            En una calle hay 5 casas de diferentes colores.<br>
+                            En cada casa vive una persona de diferente nacionalidad.<br><br>
+                            <div style="background: rgba(76, 99, 210, 0.1); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                                <strong>🔍 PISTAS CLAVE:</strong><br>
+                                • El peruano vive en la casa roja<br>
+                                • La casa verde está a la izquierda de la blanca<br>
+                                • El brasileño vive en la primera casa<br>
+                                • La casa del medio es azul<br>
+                            </div>
+                            <strong style="color: #ff6b35;">¿De qué color es la casa del peruano?</strong>
+                        </div>
+                    </div>
+                    <div class="challenge-text">
+                        Analiza todas las pistas y encuentra la respuesta:
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="answer5" placeholder="Color de la casa" style="width: 270px;">
+                    </div>
+                    <div class="attempts">💥 Intentos restantes: <span id="attempts5">3</span></div>
+                    <button class="btn" onclick="checkAnswer(5)">✨ VERIFICAR RESPUESTA</button>
+                    <div class="hint">
+                        💡 <strong>Pista:</strong> Lee la primera pista con mucha atención. A veces la respuesta está más clara de lo que parece.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Section -->
+            <div class="success-section" id="successSection">
+                <h2>🏆 ¡INCREÍBLE! ¡ERES UN GENIO! 🏆</h2>
+                <div class="emoji-large">🎉🧠💎🎯🌟</div>
+                <p style="font-size: 1.4rem; margin-bottom: 30px; position: relative; z-index: 2;">
+                    Has completado los 5 niveles con éxito absoluto. Tu capacidad mental es extraordinaria.
+                    ¡Mereces estar entre los ganadores!
+                </p>
+                
+                <div class="prize-info">
+                    <h3 style="font-size: 1.8rem;">💰 ¡PARTICIPA EN EL SORTEO SEMANAL!</h3>
+                    <div style="font-size: 1.3rem; margin: 25px 0;">
+                        <p><strong>🏅 PREMIO TOTAL:</strong> 3 afortunados ganarán S/40 cada uno</p>
+                        <p><strong>💳 INVERSIÓN:</strong> Solo S/5 para participar (S/1 por cada nivel completado)</p>
+                        <p><strong>📅 SORTEO:</strong> Todos los viernes 8:00 PM en transmisión en vivo</p>
+                    </div>
+                    <br>
+                    <div style="background: rgba(255,255,255,0.25); padding: 25px; border-radius: 15px;">
+                        <p style="font-size: 1.2rem;"><strong>📱 PASOS PARA PARTICIPAR:</strong></p>
+                        <p>1️⃣ Yapea S/5 → <strong>987-123-456</strong></p>
+                        <p>2️⃣ Envía comprobante por WhatsApp → <strong>+51 987-123-456</strong></p>
+                        <p>3️⃣ Incluye tu código único: <strong id="userCode"></strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legal Section -->
+        <div class="legal-section">
+            <h4 style="font-size: 1.3rem; margin-bottom: 15px;">📋 TÉRMINOS Y CONDICIONES LEGALES</h4>
+            <p><strong>Marco Legal:</strong> Este juego mental con sorteo semanal está dirigido exclusivamente a personas mayores de 18 años. La participación es completamente voluntaria y requiere haber completado exitosamente los cinco niveles de desafío mental.</p>
+            
+            <p><strong>Proceso del Sorteo:</strong> Se realiza todos los viernes a las 8:00 PM mediante transmisión en vivo por redes sociales. Los 3 ganadores son seleccionados aleatoriamente entre todos los participantes válidos y contactados inmediatamente. Los premios se transfieren en las siguientes 24 horas hábiles.</p>
+            
+            <p><strong>Responsabilidades:</strong> Los participantes deben proporcionar información veraz y completa para el contacto y entrega de premios. No nos responsabilizamos por datos incorrectos que impidan el contacto o entrega. El sorteo se rige por las leyes peruanas vigentes y es completamente transparente.</p>
+        </div>
+    </div>
+
+    <script>
+        let currentLevel = 0;
+        let attempts = {1: 3, 2: 3, 3: 3, 4: 3, 5: 3};
+        let completed = {1: false, 2: false, 3: false, 4: false, 5: false};
+        let timers = {1: 5*60, 2: 4*60, 3: 3*60, 4: 6*60, 5: 7*60};
+        let currentTimer = null;
+        let timerInterval = null;
+        
+        // Correct answers with precise logic
+        const answers = {
+            1: 10, // Sequence: 2,4,6,8,10 (even numbers +2)
+            2: ["huevo"], // Scientific/evolutionary answer
+            3: 10, // Simple addition: 5+3+2=10
+            4: 4, // Logic puzzle: 4 sons, 3 daughters
+                  // Each son sees: 3 brothers = 3 sisters ✓
+                  // Each daughter sees: 4 brothers = 2 sisters (double) ✓
+            5: ["roja", "rojo"] // First clue directly states: "El peruano vive en la casa roja"
+        };
+
+        function startGame() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('gameArea').style.display = 'block';
+            currentLevel = 1;
+            startLevelTimer(1);
+            updateProgress();
+        }
+
+        function generateCode() {
+            const timestamp = Date.now().toString().slice(-4);
+            const random = Math.random().toString(36).substr(2, 4).toUpperCase();
+            return `GM${timestamp}${random}`;
+        }
+
+        function startLevelTimer(level) {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            currentTimer = timers[level];
+            updateTimerDisplay(level);
+            
+            timerInterval = setInterval(() => {
+                currentTimer--;
+                updateTimerDisplay(level);
+                
+                if (currentTimer <= 0) {
+                    clearInterval(timerInterval);
+                    showTimeUpMessage();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay(level) {
+            const minutes = Math.floor(currentTimer / 60);
+            const seconds = currentTimer % 60;
+            const timerElement = document.getElementById(`timer${level}`);
+            if (timerElement) {
+                timerElement.textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    
+                // Warning colors for last minute
+                if (currentTimer <= 60) {
+                    timerElement.parentElement.style.background = 'linear-gradient(135deg, #ff4444, #cc0000)';
+                    timerElement.parentElement.style.animation = 'glow 1s ease-in-out infinite alternate';
+                }
+            }
+        }
+
+        function showTimeUpMessage() {
+            alert('⏰ ¡Se agotó el tiempo para este nivel! No te desanimes, el desafío mental te espera de nuevo. ¡Inténtalo otra vez!');
+            location.reload();
+        }
+
+        function updateProgress() {
+            const completedLevels = Object.values(completed).filter(Boolean).length;
+            const progress = (completedLevels / 5) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            let progressMessage = '';
+            if (completedLevels === 0) progressMessage = 'Nivel 1 de 5 - ¡Comencemos!';
+            else if (completedLevels === 1) progressMessage = 'Nivel 2 de 5 - ¡Excelente inicio!';
+            else if (completedLevels === 2) progressMessage = 'Nivel 3 de 5 - ¡Vas muy bien!';
+            else if (completedLevels === 3) progressMessage = 'Nivel 4 de 5 - ¡Casi lo logras!';
+            else if (completedLevels === 4) progressMessage = 'Nivel 5 de 5 - ¡El desafío final!';
+            else progressMessage = '¡Todos los niveles completados!';
+            
+            document.getElementById('progressText').textContent = progressMessage;
+        }
+
+        function checkAnswer(level) {
+            let userAnswer;
+            let correct = false;
+            
+            if (level === 2 || level === 5) {
+                userAnswer = document.getElementById(`answer${level}`).value.toLowerCase().trim();
+                correct = answers[level].includes(userAnswer);
+            } else {
+                userAnswer = parseInt(document.getElementById(`answer${level}`).value);
+                correct = userAnswer === answers[level];
+            }
+            
+            if (correct) {
+                completed[level] = true;
+                updateProgress();
+                
+                // Stop current timer
+                clearInterval(timerInterval);
+                
+                // Disable input and button
+                document.getElementById(`answer${level}`).disabled = true;
+                document.querySelector(`#level${level} .btn`).disabled = true;
+                
+                // Success animation
+                const levelElement = document.getElementById(`level${level}`);
+                levelElement.style.animation = 'breathe 1s ease-in-out 3';
+                
+                // Show personalized success message
+                const successMessages = {
+                    1: '🎉 ¡PERFECTO! Primer nivel completado. ¡Ganaste tu primer S/1!',
+                    2: '🎉 ¡EXCELENTE! Nivel científico superado. ¡Ya tienes S/2 acumulados!',
+                    3: '🎉 ¡INCREÍBLE! Matemáticas dominadas. ¡Llevas S/3 ganados!',
+                    4: '🎉 ¡GENIAL! Lógica avanzada conquistada. ¡S/4 en tu poder!',
+                    5: '🎉 ¡ERES UN GENIO SUPREMO! Todos los desafíos completados. ¡S/5 totales!'
+                };
+                
+                alert(successMessages[level]);
+                
+                // Move to next level or show final success
+                if (level < 5) {
+                    setTimeout(() => {
+                        unlockLevel(level + 1);
+                    }, 1500);
+                } else {
+                    setTimeout(showSuccess, 2000);
+                }
+            } else {
+                attempts[level]--;
+                document.getElementById(`attempts${level}`).textContent = attempts[level];
+                
+                if (attempts[level] <= 0) {
+                    alert('❌ Se agotaron los intentos para este nivel. ¡El desafío mental te espera de nuevo para demostrar tu genialidad!');
+                    location.reload();
+                } else {
+                    const encourageMessages = {
+                        1: `❌ No es correcto. Piensa en números pares. Te quedan ${attempts[level]} intentos.`,
+                        2: `❌ Piensa desde la ciencia evolutiva. Te quedan ${attempts[level]} intentos.`,
+                        3: `❌ Revisa la suma simple. Te quedan ${attempts[level]} intentos.`,
+                        4: `❌ Plantea las ecuaciones mentalmente. Te quedan ${attempts[level]} intentos.`,
+                        5: `❌ Lee la primera pista con atención. Te quedan ${attempts[level]} intentos.`
+                    };
+                    alert(encourageMessages[level]);
+                }
+                
+                document.getElementById(`answer${level}`).value = '';
+                document.getElementById(`answer${level}`).focus();
+            }
+        }
+
+        function unlockLevel(level) {
+            currentLevel = level;
+            
+            // Hide previous level with fade out
+            if (level > 1) {
+                const prevLevel = document.getElementById(`level${level-1}`);
+                prevLevel.style.opacity = '0';
+                setTimeout(() => {
+                    prevLevel.style.display = 'none';
+                }, 500);
+            }
+            
+            // Show current level with fade in
+            const currentLevelElement = document.getElementById(`level${level}`);
+            currentLevelElement.classList.remove('hidden');
+            currentLevelElement.style.display = 'block';
+            currentLevelElement.style.opacity = '0';
+            setTimeout(() => {
+                currentLevelElement.style.opacity = '1';
+            }, 100);
+            
+            // Start timer for this level
+            startLevelTimer(level);
+            updateProgress();
+            
+            // Scroll to level smoothly
+            currentLevelElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+
+        function showSuccess() {
+            clearInterval(timerInterval);
+            
+            // Hide all levels and progress
+            for (let i = 1; i <= 5; i++) {
+                const levelElement = document.getElementById(`level${i}`);
+                if (levelElement) levelElement.style.display = 'none';
+            }
+            document.querySelector('.progress-container').style.display = 'none';
+            
+            // Show success section with animation
+            const successSection = document.getElementById('successSection');
+            successSection.style.display = 'block';
+            successSection.style.opacity = '0';
+            setTimeout(() => {
+                successSection.style.opacity = '1';
+            }, 100);
+            
+            // Generate and display unique code
+            document.getElementById('userCode').textContent = generateCode();
+            
+            // Scroll to success section
+            successSection.scrollIntoView({behavior: 'smooth'});
+            
+            // Celebration effect
+            setTimeout(() => {
+                for (let i = 0; i < 50; i++) {
+                    createConfetti();
+                }
+            }, 500);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b35', '#4c63d2', '#4caf50', '#ff9800', '#e91e63'];
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-10px';
+            confetti.style.zIndex = '9999';
+            confetti.style.borderRadius = '50%';
+            document.body.appendChild(confetti);
+            
+            const fall = confetti.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(100vh) rotate(360deg)`, opacity: 0 }
+            ], {
+                duration: 3000 + Math.random() * 2000,
+                easing: 'linear'
+            });
+            
+            fall.addEventListener('finish', () => {
+                confetti.remove();
+            });
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            // Add some initial animations
+            setTimeout(() => {
+                document.querySelector('.welcome-screen').style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    document.querySelector('.welcome-screen').style.transform = 'scale(1)';
+                }, 200);
+            }, 1000);
+        };
+
+        // Add keyboard support
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' && currentLevel > 0 && currentLevel <= 5) {
+                const activeInput = document.getElementById(`answer${currentLevel}`);
+                if (activeInput && document.activeElement === activeInput) {
+                    checkAnswer(currentLevel);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
